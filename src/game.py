@@ -11,6 +11,7 @@ class Game:
         pygame.display.set_caption('Dungeon Crawler')
 
         self.screen = pygame.display.set_mode((SCREEN_W, SCREEN_H))
+        self.screen_rect = self.screen.get_rect()
         self.clock = pygame.time.Clock()
         self.player = Player(0, 0, 50, 50, 5)
         self.running = True
@@ -23,12 +24,15 @@ class Game:
 
     def draw(self):
         self.screen.fill('white')
-        self.screen.blit(self.player.char_surface, (self.player.x_coord, self.player.y_coord))
-
+        self.player.char_rect.clamp_ip(self.screen_rect)
+        self.screen.blit(self.player.char_surface, (self.player.char_rect.x, self.player.char_rect.y))
+        
     def run(self):
         while self.running:
             self.handling_events()
             self.draw()
+            self.player.move()
+            
             pygame.display.update()
             self.clock.tick(60)
         pygame.quit()
